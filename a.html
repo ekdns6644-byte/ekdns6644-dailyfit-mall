@@ -118,68 +118,123 @@
 <body>
 <div id="app"></div>
 
+<script type="application/json" id="product-catalog">
+[
+  {
+    "id": "denim",
+    "category": "하의",
+    "brand": "데일리핏 스탠다드",
+    "name": "와이드 데님 팬츠",
+    "price": 49900,
+    "discount": 20,
+    "rating": 4.6,
+    "reviews": 128,
+    "shape": "pants",
+    "color": "#4A6A9A",
+    "sizes": [{"size":"S","stock":"있음"},{"size":"M","stock":"있음"},{"size":"L","stock":"품절 임박"}],
+    "measure": {"cols":["허리","허벅지","밑위","총장"],"rows":{"S":[72,31,28,100],"M":[76,32.5,29,101],"L":[80,34,30,102]}},
+    "model": {"height":168,"weight":54,"size":"M"},
+    "sizeReview": {"count":128,"small":62,"fit":31,"large":7,"similar":[{"body":"165cm · 55kg","bought":"M","text":"허리가 살짝 작아요. 평소 M인데 L도 괜찮았을 듯해요."},{"body":"168cm · 53kg","bought":"M","text":"길이는 딱 좋고 허리는 조금 타이트해요."},{"body":"162cm · 52kg","bought":"L","text":"한 치수 크게 샀더니 편하게 맞아요."}]},
+    "exchangeFree": true
+  },
+  {
+    "id": "tee",
+    "category": "상의",
+    "brand": "데일리핏 스탠다드",
+    "name": "베이직 반팔 티셔츠",
+    "price": 19900,
+    "discount": 10,
+    "rating": 4.7,
+    "reviews": 312,
+    "shape": "tee",
+    "color": "#F4F1EA",
+    "sizes": [{"size":"S","stock":"있음"},{"size":"M","stock":"있음"},{"size":"L","stock":"있음"}],
+    "measure": {"cols":["어깨","가슴","총장"],"rows":{"S":[44,50,66],"M":[46,53,68],"L":[48,56,70]}},
+    "model": null,
+    "sizeReview": {"count":96,"small":12,"fit":80,"large":8,"similar":[]},
+    "exchangeFree": true
+  },
+  {
+    "id": "shirt",
+    "category": "상의",
+    "brand": "데일리핏",
+    "name": "오버핏 린넨 셔츠",
+    "price": 39900,
+    "discount": 15,
+    "rating": 4.5,
+    "reviews": 64,
+    "shape": "shirt",
+    "color": "#D9E2EC",
+    "sizes": [{"size":"M","stock":"있음"},{"size":"L","stock":"있음"}],
+    "measure": null,
+    "model": {"height":172,"weight":56,"size":"M"},
+    "sizeReview": {"count":14,"small":20,"fit":70,"large":10,"similar":[]},
+    "exchangeFree": true,
+    "measureColumns": ["어깨","가슴","총장"]
+  },
+  {
+    "id": "cardigan",
+    "category": "아우터",
+    "brand": "데일리핏",
+    "name": "울 블렌드 니트 가디건",
+    "price": 59900,
+    "discount": 25,
+    "rating": 4.8,
+    "reviews": 87,
+    "shape": "cardigan",
+    "color": "#B9A48A",
+    "sizes": [{"size":"FREE","stock":"있음"}],
+    "measure": {"cols":["어깨","가슴","총장"],"rows":{"FREE":[50,58,64]}},
+    "model": {"height":166,"weight":50,"size":"FREE"},
+    "sizeReview": {"count":87,"small":5,"fit":85,"large":10,"similar":[]},
+    "exchangeFree": false
+  },
+  {
+    "id": "skirt",
+    "category": "하의",
+    "brand": "데일리핏",
+    "name": "코튼 롱 스커트",
+    "price": 34900,
+    "discount": 0,
+    "rating": 4.4,
+    "reviews": 41,
+    "shape": "skirt",
+    "color": "#2F3A2F",
+    "sizes": [{"size":"S","stock":"있음"},{"size":"M","stock":"품절"}],
+    "measure": null,
+    "model": null,
+    "sizeReview": {"count":41,"small":30,"fit":60,"large":10,"similar":[]},
+    "exchangeFree": true,
+    "measureColumns": ["허리","총장"]
+  },
+  {
+    "id": "bag",
+    "category": "가방",
+    "brand": "데일리핏 데일리",
+    "name": "캔버스 숄더백",
+    "price": 29900,
+    "discount": 30,
+    "rating": 4.6,
+    "reviews": 205,
+    "shape": "bag",
+    "color": "#E3D7C1",
+    "sizes": [{"size":"ONE SIZE","stock":"있음"}],
+    "measure": null,
+    "model": null,
+    "sizeReview": null,
+    "exchangeFree": false,
+    "measureColumns": ["가로","세로","폭"]
+  }
+]
+</script>
+
 <script>
 // ===================================================
 // 1. 상품 데이터 (실습용 가상 데이터)
 //    measure: 실측 사이즈(cm) / model: 모델 착용 정보
 //    sizeReview: 사이즈 후기 요약 / exchangeFree: 사이즈 교환 무료 여부
 // ===================================================
-const PRODUCTS = [
-  {
-    id: "denim", category: "하의", brand: "데일리핏 스탠다드", name: "와이드 데님 팬츠",
-    price: 49900, discount: 20, rating: 4.6, reviews: 128, shape: "pants", color: "#4A6A9A",
-    sizes: [{ size: "S", stock: "있음" }, { size: "M", stock: "있음" }, { size: "L", stock: "품절 임박" }],
-    measure: { cols: ["허리", "허벅지", "밑위", "총장"], rows: { S: [72, 31, 28, 100], M: [76, 32.5, 29, 101], L: [80, 34, 30, 102] } },
-    model: { height: 168, weight: 54, size: "M" },
-    sizeReview: { count: 128, small: 62, fit: 31, large: 7,
-      similar: [
-        { body: "165cm · 55kg", bought: "M", text: "허리가 살짝 작아요. 평소 M인데 L도 괜찮았을 듯해요." },
-        { body: "168cm · 53kg", bought: "M", text: "길이는 딱 좋고 허리는 조금 타이트해요." },
-        { body: "162cm · 52kg", bought: "L", text: "한 치수 크게 샀더니 편하게 맞아요." }
-      ] },
-    exchangeFree: true
-  },
-  {
-    id: "tee", category: "상의", brand: "데일리핏 스탠다드", name: "베이직 반팔 티셔츠",
-    price: 19900, discount: 10, rating: 4.7, reviews: 312, shape: "tee", color: "#F4F1EA",
-    sizes: [{ size: "S", stock: "있음" }, { size: "M", stock: "있음" }, { size: "L", stock: "있음" }],
-    measure: { cols: ["어깨", "가슴", "총장"], rows: { S: [44, 50, 66], M: [46, 53, 68], L: [48, 56, 70] } },
-    model: null,
-    sizeReview: { count: 96, small: 12, fit: 80, large: 8, similar: [] },
-    exchangeFree: true
-  },
-  {
-    id: "shirt", category: "상의", brand: "데일리핏", name: "오버핏 린넨 셔츠",
-    price: 39900, discount: 15, rating: 4.5, reviews: 64, shape: "shirt", color: "#D9E2EC",
-    sizes: [{ size: "M", stock: "있음" }, { size: "L", stock: "있음" }],
-    measure: null, model: { height: 172, weight: 56, size: "M" },
-    sizeReview: { count: 14, small: 20, fit: 70, large: 10, similar: [] },
-    exchangeFree: true
-  },
-  {
-    id: "cardigan", category: "아우터", brand: "데일리핏", name: "울 블렌드 니트 가디건",
-    price: 59900, discount: 25, rating: 4.8, reviews: 87, shape: "cardigan", color: "#B9A48A",
-    sizes: [{ size: "FREE", stock: "있음" }],
-    measure: { cols: ["어깨", "가슴", "총장"], rows: { FREE: [50, 58, 64] } }, model: { height: 166, weight: 50, size: "FREE" },
-    sizeReview: { count: 87, small: 5, fit: 85, large: 10, similar: [] },
-    exchangeFree: false
-  },
-  {
-    id: "skirt", category: "하의", brand: "데일리핏", name: "코튼 롱 스커트",
-    price: 34900, discount: 0, rating: 4.4, reviews: 41, shape: "skirt", color: "#2F3A2F",
-    sizes: [{ size: "S", stock: "있음" }, { size: "M", stock: "품절" }],
-    measure: null, model: null,
-    sizeReview: { count: 41, small: 30, fit: 60, large: 10, similar: [] },
-    exchangeFree: true
-  },
-  {
-    id: "bag", category: "가방", brand: "데일리핏 데일리", name: "캔버스 숄더백",
-    price: 29900, discount: 30, rating: 4.6, reviews: 205, shape: "bag", color: "#E3D7C1",
-    sizes: [{ size: "ONE SIZE", stock: "있음" }],
-    measure: null, model: null, sizeReview: null,
-    exchangeFree: false
-  }
-];
+const PRODUCTS = JSON.parse(document.getElementById("product-catalog").textContent);
 
 // ===================================================
 // 2. 화면 상태
@@ -202,6 +257,32 @@ const won = (n) => n.toLocaleString("ko-KR") + "원";
 const salePrice = (p) => Math.round(p.price * (100 - p.discount) / 100 / 100) * 100;
 const findProduct = (id) => PRODUCTS.find((p) => p.id === id);
 const cartCount = () => state.cart.reduce((s, i) => s + i.qty, 0);
+const sizeStoragePrefix = "dailyfit:size-info:v1:";
+const positiveNumber = (value) => typeof value === "number" && Number.isFinite(value) && value > 0;
+
+function readApprovedSizeInfo(product) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(sizeStoragePrefix + product.id))?.approved;
+    if (!saved || !saved.rows) return product;
+    const cols = product.measure?.cols ?? product.measureColumns;
+    const rows = Object.fromEntries(product.sizes.flatMap(({ size }) => {
+      const values = saved.rows[size];
+      return Array.isArray(values) && values.length === cols.length && values.every(positiveNumber)
+        ? [[size, values]]
+        : [];
+    }));
+    const model = saved.model;
+    const hasModel = model && positiveNumber(model.height) && positiveNumber(model.weight)
+      && product.sizes.some(({ size }) => size === model.size);
+    return {
+      ...product,
+      measure: Object.keys(rows).length ? { cols, rows } : null,
+      model: hasModel ? model : null
+    };
+  } catch {
+    return product;
+  }
+}
 
 function go(page, productId) {
   state.page = page;
@@ -269,13 +350,17 @@ function HomePage() {
 // ===================================================
 function MeasurementGuide(p) {
   const positions = {
-    허리: { path: "M30 15 H120", x: 75, y: 15, label: "허리단" },
+    허리: p.shape === "skirt"
+      ? { path: "M48 18 H102", x: 75, y: 18, label: "허리단" }
+      : { path: "M30 15 H120", x: 75, y: 15, label: "허리단" },
     허벅지: { path: "M19 82 H73", x: 44, y: 82, label: "가랑이 아래 다리 한쪽의 너비" },
     밑위: { path: "M80 12 V80", x: 80, y: 49, label: "허리단 가운데에서 가랑이까지" },
     어깨: { path: "M48 23 H102", x: 75, y: 23, label: "양쪽 어깨 끝 사이의 너비" },
     가슴: { path: "M46 76 H104", x: 76, y: 76, label: "양쪽 겨드랑이 아래 사이의 너비" },
     총장: p.shape === "pants"
       ? { path: "M143 12 V210", x: 143, y: 137, label: "허리단 위에서 바지 밑단까지" }
+      : p.shape === "skirt"
+        ? { path: "M75 18 V205", x: 75, y: 125, label: "허리단 위에서 치마 밑단까지" }
       : { path: "M98 15 V205", x: 98, y: 133, label: "어깨 위에서 옷 밑단까지" }
   };
   const measurements = p.measure.cols.map((name) => ({ name, ...positions[name] }));
@@ -315,7 +400,7 @@ function SizeInformation(p) {
         </tbody>
       </table>
     </div>
-    ${MeasurementGuide(p)}` : "";
+    ${p.shape === "bag" ? "" : MeasurementGuide(p)}` : "";
   const modelInfo = p.model ? `
     <div class="model-info">
       <h3>모델 정보</h3>
@@ -341,7 +426,7 @@ function DetailPage() {
       <p class="rv">★ ${p.rating} · 리뷰 ${p.reviews}</p>
     </div>
     <div class="tabs"><span class="tab on">상품정보</span><span class="tab">리뷰 ${p.reviews}</span><span class="tab">문의</span></div>
-    ${SizeInformation(p)}
+    ${SizeInformation(readApprovedSizeInfo(p))}
     ${detailImages}
     <p class="notice">배송: 결제 후 1~3일 이내 출고 · 교환/반품: 수령 후 7일 이내 신청 가능</p>
     <div class="bottom-bar">
@@ -426,6 +511,20 @@ function render() {
   document.getElementById("app").innerHTML = pages[state.page]();
 }
 render();
+
+window.addEventListener("storage", (event) => {
+  if (state.page !== "detail" || event.storageArea !== localStorage) return;
+  if (event.key === null) {
+    render();
+    return;
+  }
+  if (event.key !== sizeStoragePrefix + state.productId) return;
+  const approved = (value) => {
+    try { return JSON.stringify(JSON.parse(value)?.approved ?? null); }
+    catch { return null; }
+  };
+  if (approved(event.oldValue) !== approved(event.newValue)) render();
+});
 </script>
 </body>
 </html>
